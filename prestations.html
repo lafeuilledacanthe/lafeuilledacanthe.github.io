@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Prestations | La Feuille d'Acanthe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bordeaux: { DEFAULT: '#581827', dark: '#3f111c', light: '#722435' },
+                        bois: { beige: '#F5F2EB', light: '#FAF8F5', warm: '#E6E1D6', card: '#FFFFFF', dark: '#2C2522' },
+                        or: { DEFAULT: '#A8834C', light: '#C5A880' }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F5F2EB; color: #2C2522; }
+        h1, h2, h3, .font-serif { font-family: 'Playfair Display', Georgia, serif; }
+        .wood-texture {
+            background-image: linear-gradient(rgba(44, 37, 34, 0.85), rgba(44, 37, 34, 0.85)), url('https://images.unsplash.com/photo-1546484396-fb3fc6f95f98?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-[#F5F2EB] text-[#2C2522] selection:bg-bordeaux selection:text-white">
+
+    <header class="fixed top-0 left-0 right-0 z-40 wood-texture backdrop-blur-md border-b border-or/20 shadow-lg">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="bg-bordeaux border border-or/40 px-3 py-1.5 rounded-xl flex items-center gap-2 shadow-sm group-hover:scale-105 transition">
+                    <span class="text-white font-serif font-bold text-sm tracking-wide">La Feuille d'Acanthe</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm tracking-wide font-medium">
+                <a href="index.html#atelier" class="text-[#F5F2EB]/90 hover:text-or transition">Les réalisations</a>
+                <a href="prestations.html" class="text-[#F5F2EB]/90 hover:text-or transition">Nos Prestations</a>
+                <a href="stages.html" class="text-[#F5F2EB]/90 hover:text-or transition">Stages & Formations</a>
+                <a href="index.html#avis" class="text-[#F5F2EB]/90 hover:text-or transition">Avis clients</a>
+                <a href="projet.html" class="text-or font-semibold hover:text-white transition flex items-center gap-2">
+                    <i class="fa-solid fa-camera-retro"></i> Déposer mon projet
+                </a>
+                <a href="#contact" class="text-[#F5F2EB]/90 hover:text-or transition">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a href="projet.html" class="hidden sm:inline-flex items-center gap-2 bg-bordeaux hover:bg-bordeaux-light text-white px-5 py-2.5 rounded-full text-xs font-medium uppercase tracking-widest border border-or/30 transition shadow-md">
+                    <span>Relooker mon meuble</span>
+                </a>
+                <button id="mobile-menu-btn" class="md:hidden text-white text-xl p-2 focus:outline-none">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-[#2C2522] border-b border-or/20 px-6 py-6 space-y-4 shadow-xl">
+            <a href="index.html#atelier" class="mobile-link block text-white hover:text-or font-medium">Les réalisations</a>
+            <a href="prestations.html" class="mobile-link block text-white hover:text-or font-medium">Nos Prestations</a>
+            <a href="stages.html" class="mobile-link block text-white hover:text-or font-medium">Stages & Formations</a>
+            <a href="index.html#avis" class="mobile-link block text-white hover:text-or font-medium">Avis clients</a>
+            <a href="projet.html" class="mobile-link block text-or font-semibold">Déposer mon projet</a>
+            <a href="#contact" class="mobile-link block text-white hover:text-or font-medium">Contact</a>
+        </div>
+    </header>
+
+    <main class="pt-32 pb-24 bg-[#EFECE3] border-b border-[#2C2522]/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-bordeaux text-xs uppercase tracking-[0.2em] mb-2 block font-semibold">Expertise et savoir-faire</span>
+                <h1 class="font-serif text-3xl sm:text-5xl text-[#2C2522] mb-4">Nos Prestations</h1>
+                <p class="text-[#2C2522]/80 text-sm font-light">Chaque meuble a son histoire, nous mettons tout en œuvre pour les sauvegarder et les sublimer.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-[#FAF8F5] border border-[#2C2522]/10 rounded-2xl p-8 hover:border-bordeaux/40 transition group shadow-sm">
+                    <div class="w-12 h-12 rounded-xl bg-bordeaux/10 border border-bordeaux/30 flex items-center justify-center text-bordeaux text-xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-wind"></i>
+                    </div>
+                    <h2 class="font-serif text-xl text-[#2C2522] mb-3 font-semibold">Aérogommage Haute Précision</h2>
+                    <p class="text-[#2C2522]/80 text-sm font-light leading-relaxed mb-6">
+                        Technique de décapage douce propulsant un abrasif naturel à basse pression. Idéal pour décaper les bois tendres ou durs sans les abîmer ni les creuser.
+                    </p>
+                    <ul class="text-xs text-[#2C2522]/80 space-y-2 border-t border-[#2C2522]/10 pt-4">
+                        <li><i class="fa-solid fa-check text-bordeaux mr-2"></i>Respect des moulures et sculptures</li>
+                        <li><i class="fa-solid fa-check text-bordeaux mr-2"></i>Zéro produit chimique agressif</li>
+                    </ul>
+                </div>
+
+                <div class="bg-[#FAF8F5] border border-[#2C2522]/10 rounded-2xl p-8 hover:border-bordeaux/40 transition group shadow-sm">
+                    <div class="w-12 h-12 rounded-xl bg-bordeaux/10 border border-bordeaux/30 flex items-center justify-center text-bordeaux text-xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-paintbrush"></i>
+                    </div>
+                    <h2 class="font-serif text-xl text-[#2C2522] mb-3 font-semibold">Patines &amp; Finitions d'Art</h2>
+                    <p class="text-[#2C2522]/80 text-sm font-light leading-relaxed mb-6">
+                        Création de nuances uniques, effets cérusés, rechampis, peintures minérales et cires naturelles pour un meuble parfaitement intégré à votre intérieur.
+                    </p>
+                    <ul class="text-xs text-[#2C2522]/80 space-y-2 border-t border-[#2C2522]/10 pt-4">
+                        <li><i class="fa-solid fa-check text-bordeaux mr-2"></i>Nuances illimitées selon vos envies</li>
+                        <li><i class="fa-solid fa-check text-bordeaux mr-2"></i>Finition vernie ou cirée haut de gamme</li>
+                    </ul>
+                </div>
+
+                <div class="bg-[#FAF8F5] border border-[#2C2522]/10 rounded-2xl p-8 hover:border-bordeaux/40 transition group shadow-sm">
+                    <div class="w-12 h-12 rounded-xl bg-bordeaux/10 border border-bordeaux/30 flex items-center justify-center text-bordeaux text-xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h2 class="font-serif text-xl text-[#2C2522] mb-3 font-semibold">Stages &amp; Vente de Produits</h2>
+                    <p class="text-[#2C2522]/80 text-sm font-light leading-relaxed mb-6">
+                        Apprenez les secrets de la revalorisation de meubles lors de nos ateliers pratiques en petit comité, venez avec votre meuble et rénovons-le ensemble.
+                    </p>
+                    <ul class="text-xs text-[#2C2522]/80 space-y-2 border-t border-[#2C2522]/10 pt-4">
+                        <li><i class="fa-solid fa-check text-bordeaux mr-2"></i>Ateliers découverte &amp; perfectionnement</li>
+                        <li><i class="fa-solid fa-check text-bordeaux mr-2"></i>Sélection de produits éco-responsables</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="contact" class="wood-texture text-[#F5F2EB] pt-20 pb-12 border-t border-or/20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="bg-bordeaux border border-or/40 px-3 py-1.5 rounded-xl inline-flex items-center">
+                            <span class="text-white font-serif font-bold text-sm tracking-wide">La Feuille d'Acanthe</span>
+                        </div>
+                    </div>
+                    <p class="text-[#F5F2EB]/80 text-xs font-light leading-relaxed mb-6">
+                        Atelier artisanal spécialisé dans la rénovation, l'aérogommage et la création de patines sur mobilier d'exception.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="mailto:contact.lafeuilledacanthe@gmail.com" class="w-10 h-10 rounded-full border border-white/20 hover:border-or flex items-center justify-center transition text-[#F5F2EB] hover:text-or">
+                            <i class="fa-solid fa-envelope"></i>
+                        </a>
+                        <a href="https://www.instagram.com/la_feuilledacanthe/" target="_blank" class="w-10 h-10 rounded-full border border-white/20 hover:border-or flex items-center justify-center transition text-[#F5F2EB] hover:text-or">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@la.feuille.dacant" target="_blank" class="w-10 h-10 rounded-full border border-white/20 hover:border-or flex items-center justify-center transition text-[#F5F2EB] hover:text-or">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="site.js"></script>
+</body>
+</html>
