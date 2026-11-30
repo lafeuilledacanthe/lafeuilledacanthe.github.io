@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Menu mobile
   const mobileMenuBtn = document.getElementById("mobile-menu-btn");
   const mobileMenu = document.getElementById("mobile-menu");
 
@@ -15,7 +14,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Mise en surbrillance de la page active
   const currentPage = window.location.pathname.split("/").pop() || "index.html";
   document.querySelectorAll("nav a[href]").forEach((link) => {
     const href = link.getAttribute("href");
@@ -26,7 +24,18 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-// Diaporama de vidéos (utilisé sur stages.html)
+function showToast(msg) {
+  const toast = document.getElementById("toast");
+  const toastMsg = document.getElementById("toast-msg");
+  if (!toast || !toastMsg) return;
+
+  toastMsg.textContent = msg;
+  toast.classList.remove("translate-y-20", "opacity-0");
+  setTimeout(() => {
+    toast.classList.add("translate-y-20", "opacity-0");
+  }, 4000);
+}
+
 let currentVideoIndex = 0;
 
 function updateVideoSlide() {
@@ -34,35 +43,40 @@ function updateVideoSlide() {
   const dots = document.querySelectorAll(".video-dot");
   if (!slides.length) return;
 
-  slides.forEach((slide, idx) => {
+  slides.forEach((slide, index) => {
     const video = slide.querySelector("video");
-    if (video && idx !== currentVideoIndex) {
-      video.pause();
+    if (index === currentVideoIndex) {
+      slide.classList.remove("opacity-0", "pointer-events-none");
+      slide.classList.add("opacity-100");
+    } else {
+      slide.classList.remove("opacity-100");
+      slide.classList.add("opacity-0", "pointer-events-none");
+      if (video) video.pause();
     }
-    const isActive = idx === currentVideoIndex;
-    slide.classList.toggle("opacity-100", isActive);
-    slide.classList.toggle("opacity-0", !isActive);
-    slide.classList.toggle("pointer-events-none", !isActive);
   });
 
-  dots.forEach((dot, idx) => {
-    const isActive = idx === currentVideoIndex;
-    dot.classList.toggle("bg-bordeaux", isActive);
-    dot.classList.toggle("bg-[#2C2522]/20", !isActive);
+  dots.forEach((dot, index) => {
+    if (index === currentVideoIndex) {
+      dot.classList.remove("bg-[#2C2522]/20");
+      dot.classList.add("bg-bordeaux");
+    } else {
+      dot.classList.remove("bg-bordeaux");
+      dot.classList.add("bg-[#2C2522]/20");
+    }
   });
 }
 
 function nextVideo() {
-  const total = document.querySelectorAll(".video-slide").length;
-  if (!total) return;
-  currentVideoIndex = (currentVideoIndex + 1) % total;
+  const slides = document.querySelectorAll(".video-slide");
+  if (!slides.length) return;
+  currentVideoIndex = (currentVideoIndex + 1) % slides.length;
   updateVideoSlide();
 }
 
 function prevVideo() {
-  const total = document.querySelectorAll(".video-slide").length;
-  if (!total) return;
-  currentVideoIndex = (currentVideoIndex - 1 + total) % total;
+  const slides = document.querySelectorAll(".video-slide");
+  if (!slides.length) return;
+  currentVideoIndex = (currentVideoIndex - 1 + slides.length) % slides.length;
   updateVideoSlide();
 }
 
