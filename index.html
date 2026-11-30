@@ -3,16 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>La feuille d'acanthe | Rénovation de meubles anciens, Aérogommage & Patine</title>
+    <title>La feuille d'acanthe | Rénovation de meubles anciens, Aérogommage &amp; Patine</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        bordeaux: { DEFAULT: '#581827', dark: '#3f111c', light: '#722435' },
-                        bois: { beige: '#F5F2EB', light: '#FAF8F5', warm: '#E6E1D6', card: '#FFFFFF', dark: '#2C2522' },
-                        or: { DEFAULT: '#A8834C', light: '#C5A880' }
+                        bordeaux: {
+                            DEFAULT: '#581827',
+                            dark: '#3f111c',
+                            light: '#722435',
+                        },
+                        bois: {
+                            beige: '#F5F2EB',
+                            light: '#FAF8F5',
+                            warm: '#E6E1D6',
+                            card: '#FFFFFF',
+                            dark: '#2C2522'
+                        },
+                        or: {
+                            DEFAULT: '#A8834C',
+                            light: '#C5A880'
+                        }
                     },
                     fontFamily: {
                         serif: ['Playfair Display', 'Georgia', 'serif'],
@@ -22,7 +36,9 @@
             }
         }
     </script>
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body { font-family: 'Inter', sans-serif; background-color: #F5F2EB; color: #2C2522; }
@@ -36,6 +52,13 @@
 </head>
 <body class="bg-[#F5F2EB] text-[#2C2522] selection:bg-bordeaux selection:text-white">
 
+    <!-- Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-bordeaux border border-or/30 text-white px-6 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm">
+        <i class="fa-solid fa-circle-check text-or"></i>
+        <span id="toast-msg">Action effectuée avec succès</span>
+    </div>
+
+    <!-- En-tête -->
     <header class="fixed top-0 left-0 right-0 z-40 wood-texture backdrop-blur-md border-b border-or/20 shadow-lg">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
             <a href="index.html" class="flex items-center gap-3 group">
@@ -47,7 +70,7 @@
             <nav class="hidden md:flex items-center gap-8 text-sm tracking-wide font-medium">
                 <a href="index.html#atelier" class="text-[#F5F2EB]/90 hover:text-or transition">Les réalisations</a>
                 <a href="prestations.html" class="text-[#F5F2EB]/90 hover:text-or transition">Nos Prestations</a>
-                <a href="stages.html" class="text-[#F5F2EB]/90 hover:text-or transition">Stages & Formations</a>
+                <a href="stages.html" class="text-[#F5F2EB]/90 hover:text-or transition">Stages &amp; Formations</a>
                 <a href="index.html#avis" class="text-[#F5F2EB]/90 hover:text-or transition">Avis clients</a>
                 <a href="projet.html" class="text-or font-semibold hover:text-white transition flex items-center gap-2">
                     <i class="fa-solid fa-camera-retro"></i> Déposer mon projet
@@ -59,23 +82,26 @@
                 <a href="projet.html" class="hidden sm:inline-flex items-center gap-2 bg-bordeaux hover:bg-bordeaux-light text-white px-5 py-2.5 rounded-full text-xs font-medium uppercase tracking-widest border border-or/30 transition shadow-md">
                     <span>Relooker mon meuble</span>
                 </a>
-                <button id="mobile-menu-btn" class="md:hidden text-white text-xl p-2 focus:outline-none">
+                <button id="mobile-menu-btn" type="button" class="md:hidden text-white text-xl p-2 focus:outline-none">
                     <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
         </div>
+        <!-- Menu Mobile -->
         <div id="mobile-menu" class="hidden md:hidden bg-[#2C2522] border-b border-or/20 px-6 py-6 space-y-4 shadow-xl">
             <a href="index.html#atelier" class="mobile-link block text-white hover:text-or font-medium">Les réalisations</a>
             <a href="prestations.html" class="mobile-link block text-white hover:text-or font-medium">Nos Prestations</a>
-            <a href="stages.html" class="mobile-link block text-white hover:text-or font-medium">Stages & Formations</a>
+            <a href="stages.html" class="mobile-link block text-white hover:text-or font-medium">Stages &amp; Formations</a>
             <a href="index.html#avis" class="mobile-link block text-white hover:text-or font-medium">Avis clients</a>
             <a href="projet.html" class="mobile-link block text-or font-semibold">Déposer mon projet</a>
             <a href="#contact" class="mobile-link block text-white hover:text-or font-medium">Contact</a>
         </div>
     </header>
 
+    <!-- Hero Section -->
     <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-[#F5F2EB]">
         <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-or/10 rounded-full blur-3xl pointer-events-none"></div>
+
         <div class="max-w-5xl mx-auto px-6 text-center relative z-10 py-20">
             <span class="inline-block text-bordeaux text-xs uppercase tracking-[0.3em] mb-4 border-b border-bordeaux/40 pb-1 font-semibold">
                 Rénovation de meubles près de Saint Brieuc, Bretagne
@@ -97,6 +123,7 @@
         </div>
     </section>
 
+    <!-- SECTION NOS REALISATIONS -->
     <section id="atelier" class="py-24 bg-[#FAF8F5] border-y border-[#2C2522]/10">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center max-w-3xl mx-auto mb-16">
@@ -107,7 +134,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                 <div class="relative group overflow-hidden rounded-2xl shadow-md border border-[#2C2522]/10 bg-white">
-                    <img src="1000058743.jpg" alt="Mirroir d'époque aérogommé" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500">
+                    <img src="1000058743.jpg" alt="Meuble rénové 1" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-[#2C2522]/90 via-[#2C2522]/20 to-transparent opacity-90 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
                         <span class="text-or text-xs uppercase tracking-widest font-semibold mb-1">Meuble Aérogommé</span>
                         <h3 class="text-white font-serif text-lg font-medium">Mirroir d'époque aérogommé</h3>
@@ -115,7 +142,7 @@
                 </div>
 
                 <div class="relative group overflow-hidden rounded-2xl shadow-md border border-[#2C2522]/10 bg-white">
-                    <img src="1000058745.jpg" alt="Armoire rénovée" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500">
+                    <img src="1000058745.jpg" alt="Meuble rénové 2" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-[#2C2522]/90 via-[#2C2522]/20 to-transparent opacity-90 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
                         <span class="text-or text-xs uppercase tracking-widest font-semibold mb-1">Finition bois brut vernis</span>
                         <h3 class="text-white font-serif text-lg font-medium">Armoire rénovée</h3>
@@ -123,7 +150,7 @@
                 </div>
 
                 <div class="relative group overflow-hidden rounded-2xl shadow-md border border-[#2C2522]/10 bg-white">
-                    <img src="1784621088102.jpg" alt="Buffet 3 portes Anglais" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500">
+                    <img src="1784621088102.jpg" alt="Meuble rénové 3" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-[#2C2522]/90 via-[#2C2522]/20 to-transparent opacity-90 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
                         <span class="text-or text-xs uppercase tracking-widest font-semibold mb-1">Teinte bois naturel patiné</span>
                         <h3 class="text-white font-serif text-lg font-medium">Buffet 3 portes Anglais</h3>
@@ -131,7 +158,7 @@
                 </div>
 
                 <div class="relative group overflow-hidden rounded-2xl shadow-md border border-[#2C2522]/10 bg-white">
-                    <img src="1784621088121.jpg" alt="Mirroir Henri II" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500">
+                    <img src="1784621088121.jpg" alt="Meuble rénové 4" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-[#2C2522]/90 via-[#2C2522]/20 to-transparent opacity-90 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
                         <span class="text-or text-xs uppercase tracking-widest font-semibold mb-1">Patine ficelle vieillie</span>
                         <h3 class="text-white font-serif text-lg font-medium">Mirroir Henri II</h3>
@@ -139,7 +166,7 @@
                 </div>
 
                 <div class="relative group overflow-hidden rounded-2xl shadow-md border border-[#2C2522]/10 bg-white">
-                    <img src="1784621088138.jpg" alt="Petit buffet année 60 relooké" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500">
+                    <img src="1784621088138.jpg" alt="Meuble rénové 5" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-[#2C2522]/90 via-[#2C2522]/20 to-transparent opacity-90 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
                         <span class="text-or text-xs uppercase tracking-widest font-semibold mb-1">Restauration</span>
                         <h3 class="text-white font-serif text-lg font-medium">Petit buffet année 60 relooké</h3>
@@ -147,7 +174,7 @@
                 </div>
 
                 <div class="relative group overflow-hidden rounded-2xl shadow-md border border-[#2C2522]/10 bg-white">
-                    <img src="1784621088162.jpg" alt="Meuble bar antillais" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500">
+                    <img src="1784621088162.jpg" alt="Meuble rénové 6" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-[#2C2522]/90 via-[#2C2522]/20 to-transparent opacity-90 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
                         <span class="text-or text-xs uppercase tracking-widest font-semibold mb-1">Patine ancienne</span>
                         <h3 class="text-white font-serif text-lg font-medium">Meuble bar antillais</h3>
@@ -157,97 +184,5 @@
         </div>
     </section>
 
-    <section id="avis" class="py-24 bg-[#EFECE3] border-b border-[#2C2522]/10">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-bordeaux text-xs uppercase tracking-[0.2em] mb-2 block font-semibold">Témoignages & Confiance</span>
-                <h2 class="font-serif text-3xl sm:text-4xl text-[#2C2522] mb-4">Avis Clients</h2>
-                <div class="flex items-center justify-center gap-2 mb-2">
-                    <div class="flex text-or text-lg">
-                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                    </div>
-                    <span class="font-bold text-sm text-[#2C2522]">5.0 / 5</span>
-                </div>
-                <p class="text-[#2C2522]/80 text-sm font-light">Ce que nos clients disent de notre travail en atelier.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="bg-white border border-[#2C2522]/10 rounded-2xl p-8 shadow-sm flex flex-col justify-between">
-                    <div>
-                        <div class="flex text-or text-sm mb-4">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                        </div>
-                        <p class="text-[#2C2522]/90 text-sm font-light italic leading-relaxed mb-6">
-                            "Plaque fonte superbement refaite, aérogommée, repeinte. Résultat au-delà de mes souhaits et avec en prime, sympathie, échanges intéressants, attention, sérieux, rapidité et professionnalisme. Bref, comme on aimerait en avoir partout. Bravo !"
-                        </p>
-                    </div>
-                    <div class="border-t border-[#2C2522]/10 pt-4 flex items-center justify-between text-xs text-[#2C2522]/70">
-                        <span class="font-semibold text-[#2C2522]">Client Google</span>
-                        <span class="flex items-center gap-1 text-or"><i class="fa-brands fa-google"></i> Avis vérifié</span>
-                    </div>
-                </div>
-
-                <div class="bg-white border border-[#2C2522]/10 rounded-2xl p-8 shadow-sm flex flex-col justify-between">
-                    <div>
-                        <div class="flex text-or text-sm mb-4">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                        </div>
-                        <p class="text-[#2C2522]/90 text-sm font-light italic leading-relaxed mb-6">
-                            "Un grand professionnalisme et un travail d'une minutie remarquable sur une armoire ancienne. Le bois a retrouvé toute sa beauté grâce à l'aérogommage et la patine sur-mesure. Je recommande les yeux fermés !"
-                        </p>
-                    </div>
-                    <div class="border-t border-[#2C2522]/10 pt-4 flex items-center justify-between text-xs text-[#2C2522]/70">
-                        <span class="font-semibold text-[#2C2522]">Marie L.</span>
-                        <span class="flex items-center gap-1 text-or"><i class="fa-brands fa-google"></i> Avis vérifié</span>
-                    </div>
-                </div>
-
-                <div class="bg-white border border-[#2C2522]/10 rounded-2xl p-8 shadow-sm flex flex-col justify-between">
-                    <div>
-                        <div class="flex text-or text-sm mb-4">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                        </div>
-                        <p class="text-[#2C2522]/90 text-sm font-light italic leading-relaxed mb-6">
-                            "Super stage de relooking de meuble ! J'ai pu apprendre les bons gestes et repartir avec un buffet entièrement métamorphosé. L'accueil à l'atelier est chaleureux et les conseils sont précieux."
-                        </p>
-                    </div>
-                    <div class="border-t border-[#2C2522]/10 pt-4 flex items-center justify-between text-xs text-[#2C2522]/70">
-                        <span class="font-semibold text-[#2C2522]">Thomas K.</span>
-                        <span class="flex items-center gap-1 text-or"><i class="fa-brands fa-google"></i> Avis vérifié</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer id="contact" class="wood-texture text-[#F5F2EB] pt-20 pb-12 border-t border-or/20">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
-                <div>
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="bg-bordeaux border border-or/40 px-3 py-1.5 rounded-xl inline-flex items-center">
-                            <span class="text-white font-serif font-bold text-sm tracking-wide">La Feuille d'Acanthe</span>
-                        </div>
-                    </div>
-                    <p class="text-[#F5F2EB]/80 text-xs font-light leading-relaxed mb-6">
-                        Atelier artisanal spécialisé dans la rénovation, l'aérogommage et la création de patines sur mobilier d'exception.
-                    </p>
-                    <div class="flex items-center gap-3">
-                        <a href="mailto:contact.lafeuilledacanthe@gmail.com" class="w-10 h-10 rounded-full border border-white/20 hover:border-or flex items-center justify-center transition text-[#F5F2EB] hover:text-or">
-                            <i class="fa-solid fa-envelope"></i>
-                        </a>
-                        <a href="https://www.instagram.com/la_feuilledacanthe/" target="_blank" class="w-10 h-10 rounded-full border border-white/20 hover:border-or flex items-center justify-center transition text-[#F5F2EB] hover:text-or">
-                            <i class="fa-brands fa-instagram"></i>
-                        </a>
-                        <a href="https://www.tiktok.com/@la.feuille.dacant" target="_blank" class="w-10 h-10 rounded-full border border-white/20 hover:border-or flex items-center justify-center transition text-[#F5F2EB] hover:text-or">
-                            <i class="fa-brands fa-tiktok"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <script src="site.js"></script>
-</body>
-</html>
+    <!-- SECTION AVIS CLIENTS / GOOGLE -->
+    <section id="avis" class="py-24 bg-[#EFECE3] border-b border-[#
